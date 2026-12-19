@@ -512,12 +512,15 @@ const builds=[
 {id:'b-ios',play:'https://dbag-crypto.github.io/getpace/',playLabel:'Join Pace',icon:'phone',g:'night',cat:'AI and apps',title:'Early-stage iOS app',k:'Product contributor',
  short:'Product issues, roadmap and a phased business model for a friend’s app for real-life meetups.',
  sections:[['What I do','Write the product issues, sort them into must, should, could and nice to have, and shape the roadmap and a phased business model with the founders.']],tags:['Product','Roadmaps','iOS']},
-{id:'b-jazz',icon:'music',g:'sun',cat:'Creative',title:'Christmas jazz lead sheets',k:'Music book',
- short:'A carol lead sheet book for my jazz group, set for C, Bb, Eb and piano.',
- sections:[['What it is','A holiday project for the musicians I play jazz with: one book in four versions so every instrument reads from its own part.']],tags:['Music','Arranging']},
+{id:'b-jazz',icon:'music',g:'sun',cat:'Creative',title:'Family Christmas carol book',k:'Jazz lead sheet book',
+ short:'20 Christmas tunes for my family to play together, in four versions for C, Bb and Eb instruments and piano.',
+ sections:[['What it is','A holiday book so everyone in the family who plays can read carols from their own part and play them together.'],['How we made it',['Claude set each tune as a lead sheet in all four keys.','I played through every tune on the piano to hear how it actually sounded.','I marked fixes on the printed pages with a pen: wrong notes, chords that didn’t sit right, spots that were hard to read.','I sent the marked pages back, Claude made the changes, and we went again until each tune played clean.']],['The 4D framework',['Describe: I gave Claude the tune list, the four instrument keys and a lead sheet format family players can read.','Delegate: Claude did the setting and transposing. I kept the listening and every musical call.','Discern: I played every tune on the piano, because a lead sheet can look right and still sound wrong.','Diligence: nothing went to print until it played clean, and every fix went back as my pen marks, not a guess.']]],tags:['Music','Arranging','Human in the loop']},
+{id:'b-poems',icon:'book',g:'coral',cat:'Creative',title:'Family writings book',k:'Printed book of letters and poems',
+ short:'Family letters and poems turned into a printed book, with my grandma editing out loud instead of typing.',
+ sections:[['What it is','A keepsake book of our family’s letters and poems, printed so the family has copies to keep.'],['How we made it',['We scanned the original pages and used OCR to turn them into editable text.','I printed the draft so my grandma could read it on paper.','She edited through Claude’s voice mode: she just said what needed to change, and Claude made the edit.','Once she was happy with it, we laid it out and sent it to print.']],['The 4D framework',['Describe: keep every word as written and only change what Grandma asks for.','Delegate: OCR and Claude did the transcribing and the typing. Grandma made every editing call, and I ran the process.','Discern: Grandma read the printed draft on paper, where she could spot what OCR got wrong.','Diligence: she approved her own words out loud before anything went to print.']]],tags:['OCR','Voice mode','Family']},
 {id:'b-anim',icon:'film',g:'lagoon',cat:'Creative',title:'Skills for Success animations',k:'Educational video',
  short:'Animated lessons for middle school life skills topics.',
- sections:[['What it is','Educational animations for grades 6 to 8, starting with one video to test styles.']],tags:['Animation','Education']}
+ sections:[['What it is','Educational animations for grades 6 to 8, starting with one video to test styles.'],['The 4D framework',['Describe: my mom and a committee pre-approved the lesson content and sample scripts, so AI starts from approved material for a middle school audience.','Delegate: AI drafts the full scripts and the animation. The lesson content stays with my mom and the committee.','Discern: I review every full script before any animation gets made.','Diligence: one test video before making more, so the style is settled before the work scales.']]],tags:['Animation','Education']}
 ];
 
 const next=[
@@ -606,7 +609,8 @@ const CTX={
 'b-loop':'A personal project built on local AI models.',
 'b-tracker':'Built for ProMazo, a consulting firm that staffs enterprise projects with university students.',
 'b-ios':'A friend’s startup building an iOS app for real-life meetups.',
-'b-jazz':'Made for the jazz group I play with.',
+'b-jazz':'A Christmas project so my family can play carols together.',
+'b-poems':'A family project I made with my grandma.',
 'b-anim':'A family side project for a middle school life skills curriculum.',
 'r-pbi-repos':'Poop Busters is a pet waste removal company I co-own in Indianapolis. Its code is private, and it runs the whole business.',
 'r-milo':'Milo is a local AI server I built and use every day.',
