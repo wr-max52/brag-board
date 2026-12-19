@@ -315,7 +315,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 50px
    </div>
    <div>
     <div class="clist" id="clist"></div>
-    <p class="note">Dashed rows are placeholders until Will picks which contact details to show.</p>
    </div>
   </div>
  </div>
@@ -577,9 +576,9 @@ add([repoHero]);add(repos);
 
 const contacts=[
 {i:'cal',g:'sky',t:'Book a call',s:'calendly.com/will-eat-rice',href:'https://calendly.com/will-eat-rice'},
-{i:'mail',g:'coral',t:'Email',s:'Placeholder: add the address to show',ph:1},
-{i:'users',g:'indigo',t:'LinkedIn',s:'Placeholder: add your profile',ph:1},
-{i:'code',g:'reef',t:'GitHub',s:'Placeholder: add your profile',ph:1}
+{i:'mail',g:'coral',t:'Email',s:'willrice0101@gmail.com',href:'mailto:willrice0101@gmail.com'},
+{i:'users',g:'indigo',t:'LinkedIn',s:'linkedin.com/in/ricew',href:'https://www.linkedin.com/in/ricew'},
+{i:'code',g:'reef',t:'GitHub',s:'github.com/wr-max52',href:'https://github.com/wr-max52'}
 ];
 
 add(wins);add(roles);add(cases);add(builds);add(next);
@@ -692,7 +691,7 @@ $('skilllist').innerHTML=skills.map(s=>'<div class="sk glass"><div class="top" s
 
 $('nextlist').innerHTML=next.map(n=>'<div role="button" tabindex="0" class="card glass" data-id="'+n.id+'"><div class="top">'+badge(n.icon,n.g)+'<div><h3>'+esc(n.title)+'</h3><span class="k">'+esc(n.k)+'</span></div><span class="stage">'+esc(n.stage)+'</span></div>'+(n.repo||n.money?'<div>'+(n.money?'<span class="money" style="margin-right:6px">On the money track</span>':'')+(n.url?'<a class="rn" href="'+n.url+'" target="_blank" rel="noopener">'+esc(n.repo)+' on GitHub ↗</a>':'')+'</div>':'')+cx(n)+(n.play?'<div><a class="play" href="'+n.play+'" target="_blank" rel="noopener">'+ic(n.playLabel?'globe':'pad')+esc(n.playLabel||'Play here!')+'</a></div>':'')+'<p>'+esc(n.short)+'</p>'+more+'</div>').join('');
 
-$('clist').innerHTML=contacts.map(c=>(c.href?'<a class="cl glass" href="'+c.href+'" target="_blank" rel="noopener">':'<div class="cl glass ph">')+badge(c.i,c.g)+'<div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div>'+(c.href?'</a>':'</div>')).join('');
+$('clist').innerHTML=contacts.map(c=>(c.href?'<a class="cl glass" href="'+c.href+'"'+(c.href.startsWith('mailto:')?'':' target="_blank" rel="noopener"')+'>':'<div class="cl glass ph">')+badge(c.i,c.g)+'<div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div>'+(c.href?'</a>':'</div>')).join('');
 
 const ov=$('ov'),sheet=$('sheet');let last=null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let src=null,busy=0;
