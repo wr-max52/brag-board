@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
- background-image:radial-gradient(1200px 700px at 80% -10%,rgba(30,127,240,.35),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(89,216,255,.14),transparent 60%),radial-gradient(1000px 800px at 50% 110%,rgba(10,90,170,.35),transparent 60%),linear-gradient(#03182b,#020d18 40%,#021526 100%);background-attachment:fixed}
+ --hb:1000px;background-image:linear-gradient(180deg,#0e5f9f 0,#0e5f9f var(--hb),#0a4479 calc(var(--hb) + 7%),#06294b calc(var(--hb) + 15%),#04192c 33%,#04192c 100%)}
 h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(28px,4vw,44px);font-weight:600}
 h3{font-size:19px;font-weight:600}
@@ -32,7 +32,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 /* nav */
 nav{position:sticky;top:10px;z-index:20;margin:10px auto 0;max-width:1240px;padding-inline:max(5vw,16px)}
-nav .glass{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px}
+nav .glass{background:rgba(4,25,44,.62);display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px}
 nav .me{display:flex;align-items:center;gap:10px;font:600 16px Sora,sans-serif;margin-right:auto;white-space:nowrap}
 nav .dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff0ff,#2a9cff 55%,#0b3d91);box-shadow:inset 0 1px 2px rgba(255,255,255,.7)}
 nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -43,12 +43,23 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 @media(max-width:820px){nav .links{display:none}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding-top:clamp(30px,5vw,70px);padding-bottom:0}
+.hero{position:relative;overflow:hidden;margin-top:-84px;padding-top:calc(84px + clamp(30px,5vw,70px));padding-bottom:0;background:linear-gradient(180deg,#5fb6e8 0,#8ccdf0 26%,#bfe3f5 48%,#e2f1f6 60%)}
+.hero .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(10,50,80,.16)}
+.hero h1{color:#0b2a45}
+.hero .loc{display:flex;align-items:center;gap:6px;color:#6b4a2c;font-size:15px;font-weight:600;margin:-6px 0 14px}
+.hero .loc svg.i{width:18px;height:18px;color:#2f9e5b}
+.hero :focus-visible{outline-color:#0b2a45}
+.hero .cta.ghost{color:#0b2a45;background:rgba(255,255,255,.6);border-color:rgba(11,42,69,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.hero .stat{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.7)}
+.hero .stat strong{background:none;color:#0b2a45}
+.hero .stat span{color:#365a72}
+.palm{position:absolute;right:max(1vw,4px);bottom:calc(46% * .7);width:clamp(96px,10vw,150px);z-index:1;pointer-events:none}
+@media(max-width:900px){.palm{display:none}}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(36px,5vw,62px);font-weight:700}
-.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--soft);margin-bottom:18px}
-.hero .tag b{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#cfe6f7}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:14px;color:#2b4a5f;background:rgba(255,255,255,.6);border-color:rgba(122,85,50,.22);margin-bottom:18px}
+.hero .tag b{width:8px;height:8px;border-radius:50%;background:#2f9e5b}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#1f4763}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:560px}
 .stat{padding:16px 18px;border-radius:20px}
@@ -56,9 +67,6 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .stat span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 .sea{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none}
 .sea svg{width:100%;height:100%;display:block}
-.rays{position:absolute;inset:0;z-index:0;pointer-events:none;background:conic-gradient(from 200deg at 70% -10%,transparent 0 10deg,rgba(140,220,255,.08) 14deg,transparent 22deg,rgba(140,220,255,.06) 30deg,transparent 40deg,rgba(140,220,255,.07) 52deg,transparent 60deg)}
-.bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(200,240,255,.5);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(120,200,255,.05) 60%);z-index:1;animation:rise linear infinite}
-@keyframes rise{to{transform:translateY(-110vh) translateX(20px);opacity:0}}
 @media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
 
 /* phone */
@@ -208,25 +216,23 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 50px
 </div></nav>
 
 <header class="hero band">
- <div class="rays"></div>
- <div id="bubbles"></div>
  <div class="sea" aria-hidden="true">
   <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
    <defs>
-    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9cff" stop-opacity=".55"/><stop offset="1" stop-color="#05213f" stop-opacity=".2"/></linearGradient>
-    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1572d6" stop-opacity=".6"/><stop offset="1" stop-color="#031a31"/></linearGradient>
-    <linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f99"/><stop offset="1" stop-color="#020d18"/></linearGradient>
+    <linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4c8"/><stop offset=".35" stop-color="#1f86bf"/><stop offset="1" stop-color="#0e5f9f"/></linearGradient>
    </defs>
-   <path d="M0 150 C180 110 320 190 520 150 S860 100 1040 150 1300 190 1440 140 V420 H0Z" fill="url(#w1)"/>
-   <path d="M0 220 C220 180 380 260 600 220 S960 170 1160 220 1360 250 1440 215 V420 H0Z" fill="url(#w2)"/>
-   <path d="M0 300 C240 270 420 330 700 300 S1100 260 1440 295 V420 H0Z" fill="url(#w3)"/>
-   <path d="M0 150 C180 110 320 190 520 150 S860 100 1040 150 1300 190 1440 140" fill="none" stroke="#aee9ff" stroke-opacity=".5" stroke-width="2"/>
-   <path d="M0 220 C220 180 380 260 600 220 S960 170 1160 220 1360 250 1440 215" fill="none" stroke="#7fd4ff" stroke-opacity=".3" stroke-width="1.5"/>
+   <path d="M0 64 C360 44 820 76 1440 52 V420 H0Z" fill="#ead9b4"/>
+   <path d="M0 150 C260 132 560 162 820 146 S1240 128 1440 148 V420 H0Z" fill="#d9c294"/>
+   <path d="M0 178 C240 160 520 194 780 174 S1220 156 1440 180 V420 H0Z" fill="url(#wtr)"/>
+   <path d="M0 178 C240 160 520 194 780 174 S1220 156 1440 180" fill="none" stroke="#f8fcfb" stroke-width="5"/>
+   <path d="M0 196 C260 182 540 210 800 193 S1230 178 1440 199" fill="none" stroke="#f8fcfb" stroke-opacity=".55" stroke-width="2"/>
   </svg>
  </div>
+ <svg class="palm" viewBox="0 0 120 170" aria-hidden="true"><path d="M58 168 C60 130 66 90 82 54" fill="none" stroke="#7a5532" stroke-width="7" stroke-linecap="round"/><path d="M59 150h6M60 132h7M62 114h7M66 96h7M71 79h7M76 64h6" stroke="#5c3f24" stroke-width="2" stroke-linecap="round"/><g fill="#2f9e5b"><path d="M82 54 C62 40 38 40 18 52 C40 46 60 48 82 56Z"/><path d="M82 54 C70 30 50 20 30 20 C52 28 68 38 82 56Z"/><path d="M82 54 C88 30 102 18 118 16 C104 28 92 40 84 56Z"/><path d="M82 54 C100 46 112 52 120 68 C108 58 96 56 83 57Z"/></g><g fill="#257f49"><path d="M82 54 C74 64 70 78 72 92 C76 78 80 66 84 57Z"/></g></svg>
  <div class="wrap grid">
   <div>
    <div class="tag glass"><b></b>Product manager, operator and builder</div>
+   <div class="loc"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Based in Los Angeles, CA</div>
    <h1>I take AI from an idea to something people use every day.</h1>
    <p class="lead">I’m Will Rice. I run enterprise AI projects at ProMazo, I co-own Poop Busters, a pet waste removal company where I built the full operations stack, and I build games and local AI tools on nights and weekends. Tap any card to open the full story.</p>
    <div class="btns">
@@ -309,7 +315,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 50px
    </div>
    <div>
     <div class="clist" id="clist"></div>
-    <p class="note">Dashed rows are placeholders until Will picks which contact details to show.</p>
    </div>
   </div>
  </div>
@@ -504,7 +509,7 @@ const builds=[
 {id:'b-tracker',icon:'check',g:'lagoon',cat:'AI and apps',title:'ProMazo task tracker',k:'Team tracker with an embedded agent',
  short:'The leadership team’s task tracker, with a Claude agent that works alongside consultants and managers.',
  sections:[['What it is','A task tracker app plus an agent whose system prompt I wrote to act as an assistant to the consultant, dev and manager.']],tags:['Agent prompt','Internal tool']},
-{id:'b-ios',icon:'phone',g:'night',cat:'AI and apps',title:'Early-stage iOS app',k:'Product contributor',
+{id:'b-ios',play:'https://dbag-crypto.github.io/getpace/',playLabel:'Join Pace',icon:'phone',g:'night',cat:'AI and apps',title:'Early-stage iOS app',k:'Product contributor',
  short:'Product issues, roadmap and a phased business model for a friend’s app for real-life meetups.',
  sections:[['What I do','Write the product issues, sort them into must, should, could and nice to have, and shape the roadmap and a phased business model with the founders.']],tags:['Product','Roadmaps','iOS']},
 {id:'b-jazz',icon:'music',g:'sun',cat:'Creative',title:'Christmas jazz lead sheets',k:'Music book',
@@ -522,24 +527,12 @@ const next=[
 {id:'n-pbi',icon:'globe',g:'coral',stage:'Earning',money:1,title:'Poop Busters in more cities',k:'Route business expansion',
  short:'San Diego first, then more dog-heavy, affluent cities, with a goal of 1,000 clients acquired in 2027.',
  sections:[['The plan','Keep winning and selling groups of client accounts city by city, keep a group of our own clients with smooth operations, and push social media content since most dog owners don’t know the service exists.']],tags:['Expansion','Paid acquisition','Content']},
-{id:'n-meetup',icon:'users',g:'night',stage:'Building',money:1,title:'Meetup app marketplace',k:'Phased business model',
+{id:'n-meetup',play:'https://dbag-crypto.github.io/getpace/',playLabel:'Join Pace',icon:'users',g:'night',stage:'Building',money:1,title:'Meetup app marketplace',k:'Phased business model',
  short:'Free hosting to start, then paid hand-picked hosts, then great hosts unlock charging for their own events.',
  sections:[['The plan','Build an exclusive host brand first, since being a host is the thing people want. Gyms and studios pay for reach in the middle phase, and the marketplace opens up once the brand holds.']],tags:['Marketplace','iOS','Community']},
 {id:'n-shield',icon:'shield',g:'night',stage:'Idea',title:'Defender Box',k:'Home network guard',
  short:'A plug-in box that watches home network traffic and cuts the modem if it sees a bot attack.',
- sections:[['The idea','It would sit next to Milo as one more box, with a switch that cuts the internet connection and no network skills needed.']],tags:['Security','Hardware']},
-{id:'n-nicu',icon:'heart',g:'reef',stage:'Researched',title:'NICU home care marketplace',k:'Healthcare marketplace',
- short:'Parents pick home care providers by insurance, and the platform handles the hospital handoff and the claims.',
- sections:[['The idea','Start with NICU families, then all medically complex kids. Built with an acquisition exit in mind.']],tags:['Marketplace','Healthcare']},
-{id:'n-credit',icon:'coins',g:'indigo',stage:'Researched',title:'Private credit marketplace',k:'Debt issuing platform',
- short:'A marketplace for private credit, aimed at a gap I see in the market.',
- sections:[['The idea','It’s heavily regulated and an uphill climb, so 2027 is about proving the business model and finding partners.']],tags:['Fintech','Marketplace']},
-{id:'n-clothing',icon:'shirt',g:'sun',stage:'Idea',title:'Luxury clothing brand',k:'Creator collaborations',
- short:'Source garments, build a custom manufacturing pipeline, and make small-batch pieces with creators for their audiences.',
- sections:[['The idea','Luxury by design and small batches to start, built mostly through my network. The 2027 goal is to be cash positive.']],tags:['Brand','Creators']},
-{id:'n-aurix',icon:'bars',g:'lagoon',stage:'Idea',title:'Aurix',k:'Keyword spotting',
- short:'My own approach to very good keyword spotting, born in the game, now looking for other homes like voice-controlled gadgets.',
- sections:[['The idea','The method came from voice commands in my game. The next step is finding a product that needs a few words recognized every time, offline and fast.']],tags:['Voice','R&D']}
+ sections:[['The idea','It would sit next to Milo as one more box, with a switch that cuts the internet connection and no network skills needed.']],tags:['Security','Hardware']}
 ];
 
 const skills=[
@@ -560,7 +553,7 @@ const repos=[
 {id:'r-milo',icon:'chip',g:'deep',repo:'milo-assistant',url:'https://github.com/milo89-gpt/milo-assistant',money:'Money track',title:'Milo',k:'Local AI server',
  short:'My daily meeting notetaker and assistant, and the base for a 2027 product sold through home security installers.',
  sections:[['What it does','Voice loop, meeting mode that emails minutes, a model switcher, a system health tool and skills Milo writes himself.'],['Money track','Lined up as a 2027 venture: luxury private home and office AI, sold through installers who take a margin.']],tags:['Local AI','Speech to text','Agents']},
-{id:'r-ios',icon:'phone',g:'night',repo:'',money:'Money track',title:'Meetup app',k:'Product contributor',
+{id:'r-ios',play:'https://dbag-crypto.github.io/getpace/',playLabel:'Join Pace',icon:'phone',g:'night',repo:'',money:'Money track',title:'Meetup app',k:'Product contributor',
  short:'An iOS app for real-life meetups where I write the product issues and shaped a phased marketplace model.',
  sections:[['What I do','Write issues sorted into must, should, could and nice to have, keep the roadmap and vision board, and work the business model with the founders.'],['Money track','A phased plan: free hosting first, then paid hand-picked hosts, then great hosts unlock charging for their own events.']],tags:['iOS','Product','Marketplace']},
 {id:'r-tracker',icon:'check',g:'lagoon',repo:'',money:'In daily use',no:1,title:'ProMazo task tracker',k:'Team tool with an AI agent',
@@ -583,9 +576,9 @@ add([repoHero]);add(repos);
 
 const contacts=[
 {i:'cal',g:'sky',t:'Book a call',s:'calendly.com/will-eat-rice',href:'https://calendly.com/will-eat-rice'},
-{i:'mail',g:'coral',t:'Email',s:'Placeholder: add the address to show',ph:1},
-{i:'users',g:'indigo',t:'LinkedIn',s:'Placeholder: add your profile',ph:1},
-{i:'code',g:'reef',t:'GitHub',s:'Placeholder: add your profile',ph:1}
+{i:'mail',g:'coral',t:'Email',s:'willrice0101@gmail.com',href:'mailto:willrice0101@gmail.com'},
+{i:'users',g:'indigo',t:'LinkedIn',s:'linkedin.com/in/ricew',href:'https://www.linkedin.com/in/ricew'},
+{i:'code',g:'reef',t:'GitHub',s:'github.com/wr-max52',href:'https://github.com/wr-max52'}
 ];
 
 add(wins);add(roles);add(cases);add(builds);add(next);
@@ -626,11 +619,7 @@ const CTX={
 'n-milo':'Milo is a local AI server I already run every day. This is the plan to sell it.',
 'n-pbi':'Poop Busters is the pet waste removal company I co-own. It already earns money in Indianapolis.',
 'n-meetup':'A friend’s startup building an iOS app for real-life meetups, where I help on product and the business model.',
-'n-shield':'A product idea that grew out of Milo, the local AI box I built.',
-'n-nicu':'A venture idea I’ve researched for families bringing a baby home from the neonatal ICU.',
-'n-credit':'A fintech venture idea I’ve researched.',
-'n-clothing':'A venture idea I’m planning for 2027.',
-'n-aurix':'A keyword-spotting method I came up with while building my OpenSpace game.'
+'n-shield':'A product idea that grew out of Milo, the local AI box I built.'
 };
 const SHORT={
 sales:'Reps spent about 3 hours prepping each big prospect meeting. Our agent researches the prospect, runs the company’s financial model and builds the deck, handouts and script in under 10 minutes, and it won a paid Phase 2.',
@@ -657,8 +646,7 @@ loop:'AI research tools make up quotes, so code, not the AI, fetches every sourc
 'r-tracker':'The tracker runs the leadership team’s work, 251 tasks across 10 projects, with an AI agent inside that works alongside consultants and managers.',
 'r-founder':'Founder Skills is a set of vision board, roadmap, issue-writing and open-PR skills that take any idea from the problem to a pull request ready for review.',
 'r-openspace':'OpenSpace is a 3D open-world space game with walkable planets and AI characters. One release shipped 21 code changes.',
-'r-l500':'Little 500 Sim is a one-file bike race live on GitHub Pages, with about 20 code changes shipped in a single day.',
-'n-aurix':'Aurix is my approach to very reliable keyword spotting. I’m looking for products where a few spoken words should just work, like a trash can that opens on command.'
+'r-l500':'Little 500 Sim is a one-file bike race live on GitHub Pages, with about 20 code changes shipped in a single day.'
 };
 for(const k in SHORT)if(ITEMS[k])ITEMS[k].short=SHORT[k];
 for(const k in CTX)if(ITEMS[k])ITEMS[k].ctx=CTX[k];
@@ -701,9 +689,9 @@ $('repohero').innerHTML='<div role="button" tabindex="0" class="card glass" data
 $('repolist').innerHTML=repos.map(r=>'<div role="button" tabindex="0" class="card glass" data-id="'+r.id+'"><div class="top">'+badge(r.icon,r.g)+'<div><h3>'+esc(r.title)+'</h3><span class="k">'+esc(r.k)+'</span></div><span class="money'+(r.no?' no':'')+'" style="margin-left:auto">'+esc(r.money)+'</span></div>'+cx(r)+(r.play?'<div><a class="play" href="'+r.play+'" target="_blank" rel="noopener">'+ic(r.playLabel?'globe':'pad')+esc(r.playLabel||'Play here!')+'</a></div>':'')+'<div>'+(r.url?'<a class="rn" href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.repo)+' on GitHub ↗</a>':'<span class="rn">Private code</span>')+'</div><p>'+esc(r.short)+'</p>'+more+'</div>').join('');
 $('skilllist').innerHTML=skills.map(s=>'<div class="sk glass"><div class="top" style="display:flex;align-items:center;gap:12px">'+badge(s.i,'sky')+'<h3>'+esc(s.t)+'</h3></div><ul>'+s.l.map(x=>'<li>'+ic(x[2])+'<span>'+esc(x[0])+'</span><span class="lvl"><i style="width:'+x[1]+'%"></i></span></li>').join('')+'</ul></div>').join('');
 
-$('nextlist').innerHTML=next.map(n=>'<div role="button" tabindex="0" class="card glass" data-id="'+n.id+'"><div class="top">'+badge(n.icon,n.g)+'<div><h3>'+esc(n.title)+'</h3><span class="k">'+esc(n.k)+'</span></div><span class="stage">'+esc(n.stage)+'</span></div>'+(n.repo||n.money?'<div>'+(n.money?'<span class="money" style="margin-right:6px">On the money track</span>':'')+(n.url?'<a class="rn" href="'+n.url+'" target="_blank" rel="noopener">'+esc(n.repo)+' on GitHub ↗</a>':'')+'</div>':'')+cx(n)+'<p>'+esc(n.short)+'</p>'+more+'</div>').join('');
+$('nextlist').innerHTML=next.map(n=>'<div role="button" tabindex="0" class="card glass" data-id="'+n.id+'"><div class="top">'+badge(n.icon,n.g)+'<div><h3>'+esc(n.title)+'</h3><span class="k">'+esc(n.k)+'</span></div><span class="stage">'+esc(n.stage)+'</span></div>'+(n.repo||n.money?'<div>'+(n.money?'<span class="money" style="margin-right:6px">On the money track</span>':'')+(n.url?'<a class="rn" href="'+n.url+'" target="_blank" rel="noopener">'+esc(n.repo)+' on GitHub ↗</a>':'')+'</div>':'')+cx(n)+(n.play?'<div><a class="play" href="'+n.play+'" target="_blank" rel="noopener">'+ic(n.playLabel?'globe':'pad')+esc(n.playLabel||'Play here!')+'</a></div>':'')+'<p>'+esc(n.short)+'</p>'+more+'</div>').join('');
 
-$('clist').innerHTML=contacts.map(c=>(c.href?'<a class="cl glass" href="'+c.href+'" target="_blank" rel="noopener">':'<div class="cl glass ph">')+badge(c.i,c.g)+'<div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div>'+(c.href?'</a>':'</div>')).join('');
+$('clist').innerHTML=contacts.map(c=>(c.href?'<a class="cl glass" href="'+c.href+'"'+(c.href.startsWith('mailto:')?'':' target="_blank" rel="noopener"')+'>':'<div class="cl glass ph">')+badge(c.i,c.g)+'<div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div>'+(c.href?'</a>':'</div>')).join('');
 
 const ov=$('ov'),sheet=$('sheet');let last=null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let src=null,busy=0;
@@ -720,8 +708,8 @@ const close=()=>{if(busy)return;if(RM||!src||!document.contains(src)){hide();ret
 document.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('[data-id]');if(c&&!ov.contains(c)){open(c.dataset.id,c.querySelector('i')&&c.classList.contains('app')?c.querySelector('i'):c);return;}if(e.target===ov||e.target.closest('#mx'))close();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')){close();return;}const c=e.target.closest&&e.target.closest('[role=button][data-id]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c.dataset.id,c);}});
 
-const bb=$('bubbles');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){bb.innerHTML=Array.from({length:16},(_,k)=>{const s=4+((k*7)%14);return '<span class="bub" style="left:'+((k*61)%100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(9+(k*5)%12)+'s;animation-delay:-'+((k*3)%11)+'s"></span>';}).join('');}
+
+const hero=document.querySelector('.hero');const hb=()=>document.body.style.setProperty('--hb',(hero.offsetTop+hero.offsetHeight)+'px');hb();if(window.ResizeObserver)new ResizeObserver(hb).observe(hero);
 
 addEventListener('claude:export',e=>e.detail.setRows('#buildlist',builds.map(b=>({Build:b.title,Kind:b.k,Category:b.cat,Summary:b.short}))));
 }
