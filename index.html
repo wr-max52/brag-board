@@ -69,9 +69,12 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 30% 80%,rgba(255,255,255,.05) 0 2px,transparent 3px 26px)}
 .sbar{display:flex;justify-content:space-between;align-items:center;font:600 14px Sora,sans-serif;padding:2px 8px 0}
 .island{width:88px;height:24px;border-radius:20px;background:#000}
-.widget{padding:12px 14px;border-radius:22px;font-size:13px;color:#d9efff;z-index:1}
+.widget{padding:10px 14px;border-radius:22px;font-size:13px;color:#d9efff;z-index:1}
 .widget b{display:block;font:600 22px/1.1 Sora,sans-serif;color:#fff}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;z-index:1}
+.home{flex:1;min-height:0;overflow-y:auto;display:grid;align-content:start;gap:12px;z-index:1;scrollbar-width:none;padding:2px 0 8px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.home::-webkit-scrollbar{display:none}
+.gl{display:block;font-size:11px;font-weight:600;color:rgba(234,246,255,.62);margin:0 0 7px 4px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font-size:11px;color:#eaf6ff;text-align:center}
 .app i,.dockapp i{width:min(62px,14vw);height:min(62px,14vw);border-radius:17px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.35);position:relative;overflow:hidden}
 .app i::after,.dockapp i::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(rgba(255,255,255,.35),transparent)}
@@ -237,7 +240,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 50px
     <div class="screen">
      <div class="sbar"><span>9:41</span><span class="island"></span><span>5G</span></div>
      <div class="widget glass"><span>Work and projects</span><b>Experience big and small</b><span>Tap any icon to open its story</span></div>
-     <div class="apps" id="apps"></div>
+     <div class="home" id="apps"></div>
      <div class="dock glass" id="dock"></div>
     </div>
    </div>
@@ -668,8 +671,12 @@ const badge=(i,g)=>'<span class="badge" style="'+bg(g)+'">'+ic(i)+'</span>';
 
 $('stats').innerHTML=stats.map(s=>'<div class="stat glass"><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></div>').join('');
 
-const appList=[['sales','Iggy','fire','coral'],['knowledge','Eliza','bot','sky'],['ops','Consulting','brief','indigo'],['growth','Growth','rocket','reef'],['fraud','Fraud watch','shield','night'],['academy','Academy','cap','lagoon'],['ken','Ken','paw','reef'],['launch','Launch kit','pin','sun'],['milo','Milo','mic','deep'],['loop','Mission Loop','search','tide'],['b-openspace','OpenSpace','pad','indigo'],['b-l500','L500 Sim','bike','coral'],['b-ops','PBI app','route','reef'],['r-founder','Founder Skills','compass','indigo'],['b-laser','Laser Bike','wave','sky'],['b-jazz','Jazz book','music','sun']];
-$('apps').innerHTML=appList.map(a=>'<button class="app" data-id="'+a[0]+'"><i style="'+bg(a[3])+'">'+ic(a[2])+'</i><span>'+esc(a[1])+'</span></button>').join('');
+const appGroups=[
+['Client work',[['sales','Iggy','fire','coral'],['knowledge','Eliza','bot','sky'],['ops','Consulting','brief','indigo'],['growth','Growth','rocket','reef'],['fraud','Fraud watch','shield','night'],['academy','Academy','cap','lagoon']]],
+['Business builds',[['b-ops','PBI app','route','reef'],['ken','Ken','paw','reef'],['launch','Launch kit','pin','sun'],['milo','Milo','mic','deep']]],
+['Personal projects',[['loop','Mission Loop','search','tide'],['b-openspace','OpenSpace','pad','indigo'],['b-l500','L500 Sim','bike','coral'],['r-founder','Founder Skills','compass','indigo']]]
+];
+$('apps').innerHTML=appGroups.map(g=>'<div class="grp"><span class="gl">'+esc(g[0])+'</span><div class="apps">'+g[1].map(a=>'<button class="app" data-id="'+a[0]+'"><i style="'+bg(a[3])+'">'+ic(a[2])+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div></div>').join('');
 $('dock').innerHTML=[['#wins','star','sky'],['#cases','book','lagoon'],['#builds','pad','indigo'],['https://calendly.com/will-eat-rice','cal','coral']].map(d=>'<a class="dockapp" href="'+d[0]+'"'+(d[0][0]==='h'?' target="_blank" rel="noopener"':'')+' aria-label="'+d[1]+'"><i style="'+bg(d[2])+'">'+ic(d[1])+'</i></a>').join('');
 
 $('winlist').innerHTML=wins.map(w=>'<div role="button" tabindex="0" class="card glass win'+(w.wide?' wide':'')+'" data-id="'+w.id+'"><div class="top">'+badge(w.icon,w.g)+'<span class="k">'+esc(w.k)+'</span></div>'+cx(w)+'<div class="big">'+esc(w.big)+'<small>'+esc(w.bigl)+'</small></div><h3>'+esc(w.title)+'</h3><p>'+esc(w.short)+'</p>'+more+'</div>').join('');
