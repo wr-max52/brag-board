@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#020d18;--deep:#04192c;--ink:#eaf6ff;--soft:#a9c6dc;--mute:#7f9db5;--aqua:#59d8ff;--blue:#1e7ff0;--coral:#ff8b6a;--line:rgba(190,230,255,.18);--glass:rgba(140,200,255,.075);--r:26px}
+:root{color-scheme:dark;--bg:#020d18;--deep:#04192c;--ink:#eaf6ff;--soft:#c9dfef;--mute:#a9c3d8;--aqua:#59d8ff;--blue:#1e7ff0;--coral:#ff8b6a;--line:rgba(190,230,255,.18);--glass:rgba(140,200,255,.075);--r:26px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -46,18 +46,18 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .hero{position:relative;overflow:hidden;margin-top:-84px;padding-top:calc(84px + clamp(30px,5vw,70px));padding-bottom:0;background:linear-gradient(180deg,#5fb6e8 0,#8ccdf0 26%,#bfe3f5 48%,#e2f1f6 60%)}
 .hero .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(10,50,80,.16)}
 .hero h1{color:#0b2a45}
-.hero .loc{display:flex;align-items:center;gap:6px;color:#6b4a2c;font-size:15px;font-weight:600;margin:-6px 0 14px}
+.hero .loc{display:flex;align-items:center;gap:6px;color:#5a3c20;font-size:15px;font-weight:600;margin:-6px 0 14px}
 .hero .loc svg.i{width:18px;height:18px;color:#2f9e5b}
 .hero :focus-visible{outline-color:#0b2a45}
 .hero .cta.ghost{color:#0b2a45;background:rgba(255,255,255,.6);border-color:rgba(11,42,69,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.hero .stat{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.7)}
+.hero .stat{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.9)}
 .hero .stat strong{background:none;color:#0b2a45}
-.hero .stat span{color:#365a72}
+.hero .stat span{color:#17384f}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(36px,5vw,62px);font-weight:700}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:14px;color:#2b4a5f;background:rgba(255,255,255,.6);border-color:rgba(122,85,50,.22);margin-bottom:18px}
 .hero .tag b{width:8px;height:8px;border-radius:50%;background:#2f9e5b}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#1f4763}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#123650}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:560px}
 .stat{padding:16px 18px;border-radius:20px}
@@ -103,7 +103,7 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .card .more{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--ac);font-weight:600;font-size:15px}
 .card .more svg{width:18px;height:18px;transition:transform .25s}
 .card:hover .more svg{transform:translateX(5px)}
-.ctx{font-size:14px;line-height:1.45;color:#9fd8f5;border-left:2px solid color-mix(in srgb,var(--ac) 60%,transparent);padding-left:10px;margin:0}
+.ctx{font-size:14px;line-height:1.45;color:#cdeafb;border-left:2px solid color-mix(in srgb,var(--ac) 60%,transparent);padding-left:10px;margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;overflow-wrap:anywhere;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#cfe6f7}
 .cover{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/8;margin:-6px -6px 2px}
@@ -118,7 +118,7 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .wins .card:nth-child(-n+2){grid-column:span 3}
 .wins .card.wide{grid-column:span 6;border-style:dashed}
 .win{overflow:hidden}
-.win .wm{position:absolute;right:-18px;bottom:-26px;width:190px;height:190px;color:var(--ac);opacity:.09;pointer-events:none}
+.win .wm{position:absolute;right:-22px;top:-22px;width:150px;height:150px;color:var(--ac);opacity:.07;pointer-events:none}
 .win .wm svg{width:100%;height:100%;stroke-width:1.2}
 .win:nth-child(-n+2) .big{font-size:clamp(40px,5.4vw,64px)}
 @media(min-width:901px){.wins .card.wide{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr);grid-template-areas:"top big h" "ctx big p" "ctx big more";gap:10px 36px;align-items:center}
@@ -245,17 +245,25 @@ section.band{position:relative;--ac:#59d8ff;--ac2:#1e7ff0}
 #contact{--ac:#59d8ff;--ac2:#ff8b6a}
 section.band>.wrap{position:relative;z-index:1}
 section.band::before{content:"";position:absolute;inset:-240px 0;pointer-events:none;background:radial-gradient(50% 34% at 6% 36%,color-mix(in srgb,var(--ac) 17%,transparent),transparent 70%),radial-gradient(46% 32% at 96% 66%,color-mix(in srgb,var(--ac2) 13%,transparent),transparent 70%)}
-#wins::after{content:"";position:absolute;inset:0 0 auto;height:min(620px,100%);pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(104deg,rgba(255,255,255,.07) 0 46px,transparent 46px 150px,rgba(255,255,255,.04) 150px 172px,transparent 172px 290px);background-size:200% 100%;-webkit-mask-image:linear-gradient(transparent,#000 22%,transparent);mask-image:linear-gradient(transparent,#000 22%,transparent);animation:shafts 26s ease-in-out infinite alternate}
+#wins::after{content:"";position:absolute;inset:0 0 auto;height:min(620px,100%);pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(104deg,rgba(255,255,255,.04) 0 46px,transparent 46px 150px,rgba(255,255,255,.025) 150px 172px,transparent 172px 290px);background-size:200% 100%;-webkit-mask-image:linear-gradient(transparent,#000 22%,transparent);mask-image:linear-gradient(transparent,#000 22%,transparent);animation:shafts 26s ease-in-out infinite alternate}
 @keyframes shafts{to{background-position:-18% 0}}
 .eb{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 13px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
 .eb b{font-weight:700;padding:3px 9px;border-radius:999px;color:#04192c;background:var(--ac)}
 .eb::after{content:"";height:1px;width:clamp(40px,8vw,120px);background:linear-gradient(90deg,var(--ac),transparent)}
 section h2{width:max-content;max-width:100%;background:linear-gradient(100deg,#fff 45%,var(--ac));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
 nav .links a[aria-current]{background:rgba(255,255,255,.12);color:var(--ink)}
+/* readable text on the bright shallows: darker glass, lighter words */
+#wins .card{background:linear-gradient(160deg,rgba(5,38,78,.72),rgba(4,28,60,.62))}
+#wins .lead,#wins .card p:not(.ctx){color:#e6f3fc}
+#wins .card .k{color:#d3e8f7}
+.card .k,.role .when{color:#b9d2e5}
+.card p{color:#d3e6f4}
+.eb{text-shadow:0 1px 8px rgba(2,13,24,.5)}
+section h2{background-image:linear-gradient(100deg,#fff 60%,color-mix(in srgb,var(--ac) 55%,#fff))}
 /* water */
 .water{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bub{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(190,235,255,.4);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.4),rgba(160,220,255,.04) 60%);opacity:0;animation:rise var(--t) linear var(--dl) infinite}
-@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:.5}50%{transform:translate(var(--sw),-55vh)}92%{opacity:.35}100%{transform:translate(0,-112vh);opacity:0}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:.28}50%{transform:translate(var(--sw),-55vh)}92%{opacity:.2}100%{transform:translate(0,-112vh);opacity:0}}
 .depth{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font:600 13px Sora,sans-serif;color:#d9efff;background:rgba(4,25,44,.6);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
 .depth.on{opacity:1;transform:none}
 .depth svg.i{width:16px;height:16px;color:var(--aqua)}
