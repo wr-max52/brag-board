@@ -161,6 +161,11 @@ a.rn{text-decoration:none}
 .contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:clamp(22px,4vw,44px);overflow:hidden}
 .contact h2{font-size:clamp(30px,4.4vw,48px)}
 .clist{display:grid;gap:12px}
+.offer{margin-top:22px;padding:16px 18px;border-radius:20px;display:flex;gap:14px;align-items:flex-start}
+.offer .badge{width:42px;height:42px;border-radius:13px;flex:none}
+.offer b{display:block;font:600 17px Sora,sans-serif}
+.offer p{color:var(--soft);font-size:15px;margin-top:4px}
+.offer a{display:inline-block;margin-top:8px;font-weight:600}
 .cl{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:var(--ink);min-height:60px}
 .cl .badge{width:42px;height:42px;border-radius:13px}
 .cl small{display:block;color:var(--mute);font-size:13px}
@@ -312,6 +317,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 50px
     <h2>Let’s work together.</h2>
     <p class="lead">If you need an AI agent shipped, a project run or an operation turned into software, book 30 minutes on my calendar.</p>
     <div class="btns"><a class="cta" href="https://calendly.com/will-eat-rice" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a call</a></div>
+    <div class="offer glass" id="coach"></div>
    </div>
    <div>
     <div class="clist" id="clist"></div>
@@ -695,6 +701,7 @@ $('skilllist').innerHTML=skills.map(s=>'<div class="sk glass"><div class="top" s
 
 $('nextlist').innerHTML=next.map(n=>'<div role="button" tabindex="0" class="card glass" data-id="'+n.id+'"><div class="top">'+badge(n.icon,n.g)+'<div><h3>'+esc(n.title)+'</h3><span class="k">'+esc(n.k)+'</span></div><span class="stage">'+esc(n.stage)+'</span></div>'+(n.repo||n.money?'<div>'+(n.money?'<span class="money" style="margin-right:6px">On the money track</span>':'')+(n.url?'<a class="rn" href="'+n.url+'" target="_blank" rel="noopener">'+esc(n.repo)+' on GitHub ↗</a>':'')+'</div>':'')+cx(n)+(n.play?'<div><a class="play" href="'+n.play+'" target="_blank" rel="noopener">'+ic(n.playLabel&&!/play/i.test(n.playLabel)?'globe':'pad')+esc(n.playLabel||'Play here!')+'</a></div>':'')+'<p>'+esc(n.short)+'</p>'+more+'</div>').join('');
 
+$('coach').innerHTML=badge('compass','reef')+'<div><b>Entrepreneurial coaching</b><p>Just want to chat about a business idea? I’m happy to talk through the problem, the smallest version worth building and how to get it in front of real customers.</p><a href="https://calendly.com/will-eat-rice" target="_blank" rel="noopener">Talk through your idea ↗</a></div>';
 $('clist').innerHTML=contacts.map(c=>(c.href?'<a class="cl glass" href="'+c.href+'"'+(c.href.startsWith('mailto:')?'':' target="_blank" rel="noopener"')+'>':'<div class="cl glass ph">')+badge(c.i,c.g)+'<div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div>'+(c.href?'</a>':'</div>')).join('');
 
 const ov=$('ov'),sheet=$('sheet');let last=null;
