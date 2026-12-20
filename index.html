@@ -62,7 +62,10 @@ nav .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:#1f4763}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:560px}
-.stat{padding:16px 18px;border-radius:20px}
+.stat{padding:16px 18px;border-radius:20px;cursor:pointer;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px)}
+.stat em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:13px;font-weight:600;margin-top:6px;color:#1f6fb0}
+.stat em svg.i{width:14px;height:14px}
 .stat strong{display:block;font:600 clamp(24px,3vw,32px)/1.05 Sora,sans-serif;background:linear-gradient(90deg,#fff,#8fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 .sea{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none}
@@ -392,10 +395,10 @@ const ITEMS={};
 const add=(arr)=>arr.forEach(x=>ITEMS[x.id]=x);
 
 const stats=[
-['~27,000 hrs','a year handed back to ~500 sellers'],
-['1st','production AI agent for a 100+ site manufacturer'],
-['~20','consultants in an operations practice I led'],
-['10,000+','users moved off a 20-year-old system']
+['~27,000 hrs','a year handed back to ~500 sellers','sales'],
+['1st','production AI agent for a 100+ site manufacturer','knowledge'],
+['~20','consultants in an operations practice I led','ops'],
+['10,000+','users moved off a 20-year-old system','ops']
 ];
 
 const wins=[
@@ -668,7 +671,7 @@ const more='<span class="more">Open story '+ic('arrow')+'</span>';
 const tagH=t=>'<div class="tags">'+(t||[]).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
 const badge=(i,g)=>'<span class="badge" style="'+bg(g)+'">'+ic(i)+'</span>';
 
-$('stats').innerHTML=stats.map(s=>'<div class="stat glass"><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></div>').join('');
+$('stats').innerHTML=stats.map(s=>'<div role="button" tabindex="0" class="stat glass" data-id="'+s[2]+'" aria-label="'+esc(s[0]+' '+s[1])+', open the story"><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span><em>Open story '+ic('arrow')+'</em></div>').join('');
 
 const appGroups=[
 ['Client work',[['sales','Iggy','fire','coral'],['knowledge','Eliza','bot','sky'],['ops','Consulting','brief','indigo'],['growth','Growth','rocket','reef'],['fraud','Fraud watch','shield','night'],['academy','Academy','cap','lagoon']]],
